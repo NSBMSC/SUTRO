@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>সূত্রসমূহ - Hasan</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      color: #111;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px;
+      line-height: 1.8;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+    }
+    
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    
+    h1 {
+      font-size: 28px;
+      margin-top: 20px;
+    }
+    
+    h2 {
+      font-size: 24px;
+      margin-top: 40px;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    
+    .item {
+      margin: 16px 0;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .formula {
+      font-size: 20px;
+      font-style: italic;
+      text-align: center;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    
+    sup {
+      font-size: 0.7em;
+      vertical-align: super;
+    }
+    
+    .credit {
+      text-align: right;
+      margin-top: 28px;
+      font-style: italic;
+      color: #7f8c8d;
+    }
+    
+    /* পপআপ স্টাইল */
+    .popup {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+    
+    .popup.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .popup-content {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 90%;
+      color: white;
+      position: relative;
+      animation: popup-appear 0.5s ease-out;
+    }
+    
+    @keyframes popup-appear {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .popup-content h2 {
+      color: white;
+      border-bottom: none;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+    
+    .popup-content ul {
+      text-align: left;
+      margin: 20px 0;
+      padding-left: 20px;
+      font-size: 18px;
+    }
+    
+    .popup-content li {
+      margin: 10px 0;
+    }
+    
+    .admin-info {
+      margin: 20px 0;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+      animation: glow 2s ease-in-out infinite alternate;
+      padding: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e60073, 0 0 20px #e60073;
+      }
+      to {
+        text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6, 0 0 30px #ff4da6, 0 0 40px #ff4da6;
+      }
+    }
+    
+    #closePopupBtn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 18px;
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    
+    #closePopupBtn:hover {
+      background-color: #c0392b;
+      transform: scale(1.05);
+    }
+    
+    /* টাইপিং অ্যানিমেশন স্টাইল */
+    .typing-container {
+      margin: 20px 0;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      display: none;
+    }
+    
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      background-color: #3498db;
+      margin-left: 2px;
+      animation: blink 1s infinite;
+    }
+    
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    
+    .formula-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+    
+    .formula-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    .delay-5 { animation-delay: 1.0s; }
+    .delay-6 { animation-delay: 1.2s; }
+    .delay-7 { animation-delay: 1.4s; }
+    .delay-8 { animation-delay: 1.6s; }
+    .delay-9 { animation-delay: 1.8s; }
+    .delay-10 { animation-delay: 2.0s; }
+    .delay-11 { animation-delay: 2.2s; }
+    .delay-12 { animation-delay: 2.4s; }
+    .delay-13 { animation-delay: 2.6s; }
+    .delay-14 { animation-delay: 2.8s; }
+    .delay-15 { animation-delay: 3.0s; }
+    .delay-16 { animation-delay: 3.2s; }
+  </style>
+</head>
+<body>
+  <!-- স্বাগতম পপআপ -->
+  <div id="welcomePopup" class="popup">
+    <div class="popup-content">
+      <h2>স্বাগতম 💝</h2>
+      <p>এখানে যা যা পাবেন,</p>
+      <ul>
+        <li>উৎপাদকের সূত্র</li>
+        <li>মান নির্নয়</li>
+      </ul>
+      <div class="admin-info">ADMIN - RAJA---HASAN---ALAMIN</div>
+      <button id="closePopupBtn">ধন্যবাদ</button>
+    </div>
+  </div>
+
+  <!-- মূল কন্টেন্ট -->
+  <h1>উৎপাদকের সূত্রসমূহ - NSBMS</h1>
+
+  <!-- টাইপিং অ্যানিমেশন কন্টেইনার -->
+  <div id="typingContainer" class="typing-container">
+    <h2 id="formulaHeader"></h2>
+    <div id="typingText"></div>
+  </div>
+
+  <!-- সূত্রসমূহ (প্রথমে লুকানো) -->
+  <div id="formulasContent" style="display: none;">
+    <h2>উৎপাদকের সূত্র</h2>
+    <div class="item delay-1"><div class="formula">(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></div></div>
+    <div class="item delay-2"><div class="formula">(a-b)<sup>2</sup> = a<sup>2</sup> - 2ab + b<sup>2</sup></div></div>
+    <div class="item delay-3"><div class="formula">a<sup>2</sup> - b<sup>2</sup> = (a+b)(a-b)</div></div>
+    <div class="item delay-4"><div class="formula">a<sup>3</sup> + b<sup>3</sup> = (a+b)(a<sup>2</sup> - ab + b<sup>2</sup>)</div></div>
+    <div class="item delay-5"><div class="formula">a<sup>3</sup> - b<sup>3</sup> = (a-b)(a<sup>2</sup> + ab + b<sup>2</sup>)</div></div>
+    <div class="item delay-6"><div class="formula">(a+b)<sup>3</sup> = a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup></div></div>
+    <div class="item delay-7"><div class="formula">(a-b)<sup>3</sup> = a<sup>3</sup> - 3a<sup>2</sup>b + 3ab<sup>2</sup> - b<sup>3</sup></div></div>
+
+    <h2 class="delay-8">মান নির্নয়ের সূত্র</h2>
+    <div class="item delay-9"><div class="formula">a<sup>2</sup> + b<sup>2</sup> = (a+b)<sup>2</sup> - 2ab</div></div>
+    <div class="item delay-10"><div class="formula">2(a<sup>2</sup> + b<sup>2</sup>) = (a+b)<sup>2</sup> + (a-b)<sup>2</sup></div></div>
+    <div class="item delay-11"><div class="formula">4ab = (a+b)<sup>2</sup> - (a-b)<sup>2</sup></div></div>
+    <div class="item delay-12"><div class="formula">a<sup>2</sup> + b<sup>2</sup> = [(a+b)<sup>2</sup> + (a-b)<sup>2</sup>]/2</div></div>
+    <div class="item delay-13"><div class="formula">ab = ((a+b)/2)<sup>2</sup> - ((a-b)/2)<sup>2</sup></div></div>
+    <div class="item delay-14"><div class="formula">a<sup>3</sup> + b<sup>3</sup> = (a+b)<sup>3</sup> - 3ab(a+b)</div></div>
+    <div class="item delay-15"><div class="formula">a<sup>3</sup> - b<sup>3</sup> = (a-b)<sup>3</sup> + 3ab(a-b)</div></div>
+    <div class="item delay-16"><div class="formula">(a+b)<sup>2</sup> = (a-b)<sup>2</sup> + 4ab</div></div>
+    <div class="item delay-17"><div class="formula">(a-b)<sup>2</sup> = (a+b)<sup>2</sup> - 4ab</div></div>
+
+    <div class="credit">Credit: Hasan</div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const welcomePopup = document.getElementById('welcomePopup');
+      const closePopupBtn = document.getElementById('closePopupBtn');
+      const typingContainer = document.getElementById('typingContainer');
+      const formulaHeader = document.getElementById('formulaHeader');
+      const typingText = document.getElementById('typingText');
+      const formulasContent = document.getElementById('formulasContent');
+      
+      // পপআপ বন্ধ করার ফাংশন
+      function closePopup() {
+        welcomePopup.classList.add('hidden');
+        setTimeout(() => {
+          welcomePopup.style.display = 'none';
+          startTypingAnimation();
+        }, 500);
+      }
+      
+      // বাটনে ক্লিক ইভেন্ট
+      closePopupBtn.addEventListener('click', closePopup);
+      
+      // Esc কী দিয়ে পপআপ বন্ধ করার অপশন
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          closePopup();
+        }
+      });
+      
+      // পপআপের বাইরে ক্লিক করলে বন্ধ হওয়ার অপশন
+      welcomePopup.addEventListener('click', function(event) {
+        if (event.target === welcomePopup) {
+          closePopup();
+        }
+      });
+      
+      // টাইপিং অ্যানিমেশন শুরু করার ফাংশন
+      function startTypingAnimation() {
+        typingContainer.style.display = 'block';
+        
+        // প্রথমে হেডার টাইপ করা হবে
+        typeText('সূত্র সমূহ NSBMS', formulaHeader, function() {
+          // হেডার টাইপ হওয়ার পর সাবহেডার টাইপ করা হবে
+          setTimeout(() => {
+            const subHeader = document.createElement('h2');
+            subHeader.style.textAlign = 'center';
+            subHeader.style.margin = '20px 0';
+            subHeader.style.color = '#2c3e50';
+            typingText.appendChild(subHeader);
+            
+            typeText('উৎপাদকের সূত্র', subHeader, function() {
+              // সাবহেডার টাইপ হওয়ার পর সূত্রগুলো ধাপে ধাপে দেখানো হবে
+              setTimeout(() => {
+                showFormulas();
+              }, 1000);
+            });
+          }, 500);
+        });
+      }
+      
+      // টেক্সট টাইপ করার ফাংশন
+      function typeText(text, element, callback) {
+        element.innerHTML = '';
+        let i = 0;
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        element.appendChild(cursor);
+        
+        const typingInterval = setInterval(() => {
+          if (i < text.length) {
+            element.insertBefore(document.createTextNode(text[i]), cursor);
+            i++;
+          } else {
+            clearInterval(typingInterval);
+            cursor.remove();
+            if (callback) callback();
+          }
+        }, 100);
+      }
+      
+      // সূত্রগুলো ধাপে ধাপে দেখানোর ফাংশন
+      function showFormulas() {
+        formulasContent.style.display = 'block';
+        
+        // সব সূত্র দেখানোর পর টাইপিং কন্টেইনার লুকানো হবে
+        setTimeout(() => {
+          typingContainer.style.display = 'none';
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
